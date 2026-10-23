@@ -86,7 +86,7 @@ i18n_title: home.page_title
 {% endif %}
 
 {% if site.data.display.homepage.show_publications %}
-{% assign pinned_publications = site.publications | where: "pinned", true | sort: "pub_date" | reverse %}
+{% assign pinned_publications = site.publications | where: "pinned", true | sort: "pin_order" %}
 {% assign other_publications = site.publications | where_exp: "item", "item.pinned != true" | sort: "pub_date" | reverse %}
 {% assign all_publications = pinned_publications | concat: other_publications %}
 {% if all_publications.size > 0 %}

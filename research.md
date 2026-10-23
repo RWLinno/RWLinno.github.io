@@ -52,7 +52,7 @@ permalink: /research/
             <button type="button" class="btn btn-outline-primary" data-filter="Reinforcement Learning" aria-pressed="false" data-i18n="research.reinforcement_learning">Reinforcement Learning</button>
         </div>
 
-        {% assign pinned_publications = site.publications | where: "pinned", true | sort: "pub_date" | reverse %}
+        {% assign pinned_publications = site.publications | where: "pinned", true | sort: "pin_order" %}
         {% assign other_publications = site.publications | where_exp: "item", "item.pinned != true" | sort: "pub_date" | reverse %}
         {% assign all_publications = pinned_publications | concat: other_publications %}
         <div id="publication-list">

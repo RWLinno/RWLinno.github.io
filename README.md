@@ -9,6 +9,7 @@ Personal academic website for **Weilin RUAN (阮炜霖)**, built with Jekyll and
 
 ## 本次更新
 
+- [x] Publications 默认不置顶；仅按 Anvil → RAST → ViST → ST-LoRA → Time-VLM 的顺序展示 5 篇代表作，首页与 Research 保持一致。Anvil 按 [arXiv 预印本](https://arxiv.org/abs/2610.21882) 补齐元数据，不推断投稿或录用状态。
 - [x] 2026-10-23 fetch 后在最新 Travel 提交 `814626a` 上更新；新增 9 月 NeurIPS 2026 简短录用动态。已确认对应论文为 [MedZERO](https://arxiv.org/abs/2610.08327)，Research 补齐完整标题、7 位作者（Weilin Ruan 为第二作者）、摘要与 Paper 链接；代码仓库目前为空，暂不展示 Code 按钮。
 - [x] 主站加入明暗主题切换：默认跟随系统，手动选择保存在浏览器，评论区同步切换。
 - [x] 主页个人卡片新增双语 Travel journal / 旅行手记按钮，保留 Travel 原有的独立布局和检索限制。
@@ -36,9 +37,9 @@ Personal academic website for **Weilin RUAN (阮炜霖)**, built with Jekyll and
 
 | 指标 | 当前值 | 数据来源 / 说明 |
 | --- | ---: | --- |
-| Publication records | 17 | `_publications/` 中的记录数；2026-10-23 核验 |
-| 已录用 / 已发表论文记录 | 13 | 排除 4 条 Under Review 记录，包含 workshop 论文；2026-10-23 核验 |
-| Pinned publications | 13 | publication front matter 中的 `pinned: true`；2026-10-23 核验 |
+| Publication records | 18 | `_publications/` 中的记录数；2026-10-23 核验 |
+| 已录用 / 已发表论文记录 | 13 | 排除 4 条 Under Review 记录与 1 条 arXiv 预印本，包含 workshop 论文；2026-10-23 核验 |
+| Pinned publications | 5 | Anvil、RAST、ViST、ST-LoRA、Time-VLM；2026-10-23 核验 |
 | Latest News | 26 | `_data/news.yml` 中的动态数 |
 | Academic service venues | 10 | Research 页统一展示为 Reviewer，不标注年份 |
 | 人工维护统计 | Canonical data source | citations、awards、followers 与核验日期统一存放在 `_data/metrics.yml` |
@@ -90,6 +91,7 @@ JEKYLL_ENV=production bundle exec jekyll build
 ## 内容维护约定
 
 - 新论文：在 `_publications/` 新建 front matter 记录；不要保留空的 Paper 或 Code 按钮。
+- 论文默认不置顶（`_config.yml` 中 `pinned: false`）；只有明确选定的代表作设置 `pinned: true` 和唯一的 `pin_order`，数值越小越靠前。首页与 Research 使用同一置顶顺序，其余论文按年份倒序；保留首页默认 3 篇、展开显示 5 篇的交互。
 - 新动态：在 `_data/news.yml` 同时填写英文与人工校对后的中文。
 - 新学术服务：更新 `_data/services.yml`；统一按 Reviewer 维护，不展示年份。
 - 新界面文案：在 `_data/i18n.yml` 同时补充 `en` 与 `zh`，并在页面使用 `data-i18n`。
