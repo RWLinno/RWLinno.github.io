@@ -2,7 +2,7 @@
 <!-- It is not recommended to modify this code, unless you are a Pro-->
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <!-- Template adapted from: https://github.com/luost26/academic-homepage -->
 <head>
     <meta charset="utf-8">
@@ -11,13 +11,19 @@
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
     <link rel="icon" href="{{ '/fav.ico' | relative_url }}">
     <script>
+        let preferredTheme;
         try {
             if (localStorage.getItem('rwlinno-language') === 'zh') {
                 document.documentElement.lang = 'zh-CN';
             }
+            preferredTheme = localStorage.getItem('rwlinno-theme');
         } catch (error) {
-            // The site remains in English when storage is unavailable.
+            // Preferences still work for this page when storage is unavailable.
         }
+        const initialTheme = preferredTheme === 'light' || preferredTheme === 'dark'
+            ? preferredTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = initialTheme;
+        document.querySelector('meta[name="theme-color"]').content = initialTheme === 'dark' ? '#101a24' : '#f3f7fa';
     </script>
 
     <!-- Stylesheets -->
@@ -40,5 +46,8 @@
 
     <script id="site-translations" type="application/json">{{ site.data.i18n | jsonify }}</script>
     <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
+    {% if page.navbar_title == 'Guestbook' %}
+    <script src="{{ '/assets/js/guestbook.js' | relative_url }}"></script>
+    {% endif %}
 </body>
 </html>

@@ -77,6 +77,90 @@
 })();
 
 (function () {
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let manualChoice = false;
+    try {
+        manualChoice = ['light', 'dark'].includes(localStorage.getItem('rwlinno-theme'));
+    } catch (error) { /* Storage is optional. */ }
+    function applyTheme(theme, persist) {
+        const dark = theme === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#101a24' : '#f3f7fa';
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(dark));
+            button.querySelector('i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
+        });
+        if (persist) {
+            manualChoice = true;
+            try { localStorage.setItem('rwlinno-theme', root.dataset.theme); } catch (error) { /* Optional. */ }
+        }
+        document.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme: root.dataset.theme } }));
+    }
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+        });
+    });
+    systemTheme.addEventListener('change', function (event) {
+        if (!manualChoice) applyTheme(event.matches ? 'dark' : 'light', false);
+    });
+    applyTheme(root.dataset.theme, false);
+})();
+
+(function () {
+    const host = document.querySelector('[data-visitor-map]');
+    if (!host) return;
+    const status = host.querySelector('[data-visitor-status]');
+    const allowedHosts = JSON.parse(host.getAttribute('data-allowed-hosts'));
+    function setStatus(key) {
+        status.hidden = false;
+        status.setAttribute('data-i18n', key);
+        status.textContent = window.siteLanguage.translate(key);
+    }
+    // Preview requests and privacy opt-outs must not create production visits.
+    if (!allowedHosts.includes(window.location.hostname.toLowerCase())) {
+        setStatus('visitor.preview');
+        return;
+    }
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) {
+        setStatus('visitor.privacy_mode');
+        return;
+    }
+    function loadMap() {
+        const image = document.createElement('img');
+        image.className = 'visitor-map-image';
+        image.alt = window.siteLanguage.translate('visitor.image_alt');
+        image.width = 600;
+        image.height = 291;
+        image.decoding = 'async';
+        image.referrerPolicy = 'strict-origin-when-cross-origin';
+        const imageLink = host.querySelector('[data-visitor-image]');
+        image.addEventListener('load', function () { status.hidden = true; });
+        image.addEventListener('error', function () {
+            imageLink.hidden = true;
+            setStatus('visitor.unavailable');
+        });
+        document.addEventListener('site-language-change', function () {
+            image.alt = window.siteLanguage.translate('visitor.image_alt');
+        });
+        // One request per page load. Theme/language changes never reload the counter.
+        image.src = host.getAttribute('data-image-url');
+        imageLink.appendChild(image);
+        imageLink.hidden = false;
+    }
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            if (entries.some(function (entry) { return entry.isIntersecting; })) {
+                observer.disconnect();
+                loadMap();
+            }
+        }, { rootMargin: '200px' });
+        observer.observe(host);
+    } else loadMap();
+})();
+
+(function () {
     const toggle = document.querySelector('[data-nav-toggle]');
     const menu = document.getElementById('navbarSupportedContent');
     if (!toggle || !menu) return;
@@ -91,7 +175,7 @@
     });
 
     menu.addEventListener('click', function (event) {
-        if (event.target.closest('a') && window.innerWidth < 992) setOpen(false);
+        if (event.target.closest('a') && window.innerWidth < 1200) setOpen(false);
     });
 
     document.addEventListener('keydown', function (event) {

@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top" aria-label="Primary navigation">
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top" aria-label="Primary navigation">
     <div class="container">
         <a class="navbar-brand" href="{{ '/' | relative_url }}">
             {{ site.data.profile.navbar_name }}
@@ -19,10 +19,15 @@
                 </li>
                 {% endfor %}
             </ul>
-            <div class="language-switch ml-lg-3 mt-3 mt-lg-0" role="group" aria-label="Language / 语言">
+            <div class="site-controls ml-xl-3 mt-3 mt-xl-0">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false" data-i18n-aria-label="theme.dark_mode" title="Light / dark · 明暗主题">
+                <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+            <div class="language-switch" role="group" aria-label="Language / 语言">
                 <button type="button" data-language="en" aria-pressed="true">EN</button>
                 <span aria-hidden="true">/</span>
                 <button type="button" data-language="zh" aria-pressed="false">中文</button>
+            </div>
             </div>
         </div>
     </div>

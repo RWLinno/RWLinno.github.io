@@ -11,6 +11,27 @@ en:
   profile:
     cv: Curriculum Vitae
     cv_zh: Chinese CV
+    travel: Travel journal
+  theme:
+    dark_mode: Dark mode
+  guestbook:
+    title: Guestbook
+    intro: Say hello, share an idea, or start a conversation about research.
+    login_note: Comments are public. Sign in with GitHub to join the conversation.
+    github: Open discussions on GitHub
+    email: Contact me by email
+    loading: Loading comments…
+    unavailable: Comments are available through the GitHub link above. You can also reach me by email.
+  visitor:
+    title: Visitor map
+    intro: Hello, wherever you are reading from.
+    details: View visitor statistics
+    image_alt: World map showing visitor countries
+    loading: Loading visitor map…
+    preview: The live map is available on the published website. Preview visits are not counted.
+    privacy_mode: Automatic map loading is off because of your browser privacy preference.
+    unavailable: The map could not load. You can open visitor statistics using the link below.
+    notice: Country-level visits are counted by Flag Counter when this map loads. Location is approximate.
   home:
     page_title: Homepage
     milestones: Milestones
@@ -104,6 +125,27 @@ zh:
   profile:
     cv: 英文简历
     cv_zh: 中文简历
+    travel: 旅行手记
+  theme:
+    dark_mode: 深色模式
+  guestbook:
+    title: 留言板
+    intro: 欢迎打个招呼、分享想法，或聊聊感兴趣的研究。
+    login_note: 留言会公开展示，登录 GitHub 即可参与交流。
+    github: 在 GitHub 打开讨论
+    email: 通过邮件联系我
+    loading: 正在加载留言……
+    unavailable: 可以通过上方 GitHub 链接留言，也欢迎通过邮件联系我。
+  visitor:
+    title: 访客地图
+    intro: 无论你从哪里来，欢迎来到这里。
+    details: 查看访客统计
+    image_alt: 显示访客所在国家与地区的世界地图
+    loading: 正在加载访客地图……
+    preview: 访客地图在正式网站显示，预览访问不计入统计。
+    privacy_mode: 已根据浏览器隐私偏好关闭地图自动加载。
+    unavailable: 地图暂时无法加载，可以通过下方链接查看访客统计。
+    notice: 地图加载时由 Flag Counter 统计国家与地区级别的访问，位置为近似值。
   home:
     page_title: 主页
     milestones: 学术概览

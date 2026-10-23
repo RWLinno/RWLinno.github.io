@@ -253,3 +253,5 @@ i18n_title: home.page_title
         </div>
     </div>
 </div>
+
+{% include widgets/visitor_map.html %}

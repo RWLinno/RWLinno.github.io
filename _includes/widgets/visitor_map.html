@@ -1,0 +1,11 @@
+{% if site.visitor_map.enabled %}
+<section class="visitor-map" data-visitor-map data-allowed-hosts='{{ site.visitor_map.allowed_hosts | jsonify | escape }}' data-image-url="{{ site.visitor_map.image_url | escape }}" aria-labelledby="visitor-map-title">
+    <h2 id="visitor-map-title" class="h5"><i class="fas fa-globe mr-2" aria-hidden="true"></i><span data-i18n="visitor.title">Visitor map</span></h2>
+    <p class="text-muted small" data-i18n="visitor.intro">Hello, wherever you are reading from.</p>
+    <a href="{{ site.visitor_map.dashboard_url | escape }}" target="_blank" rel="noopener noreferrer" data-visitor-image data-i18n-aria-label="visitor.details" aria-label="View visitor statistics" hidden></a>
+    <p class="visitor-map-note" data-visitor-status role="status" data-i18n="visitor.loading">Loading visitor map…</p>
+    <a href="{{ site.visitor_map.dashboard_url | escape }}" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer" data-i18n="visitor.details">View visitor statistics</a>
+    <p class="visitor-map-note" data-i18n="visitor.notice">Country-level visits are counted by Flag Counter when this map loads. Location is approximate.</p>
+    <noscript><p>View the map using the statistics link above. / 请通过上方链接查看访客地图。</p></noscript>
+</section>
+{% endif %}
