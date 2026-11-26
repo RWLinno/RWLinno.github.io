@@ -2,7 +2,7 @@
 layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
       <loc>https://rwlinno.github.io/</loc>
     </url>
@@ -20,6 +20,12 @@ layout: null
     </url>   
     <url>
       <loc>https://rwlinno.github.io/hobbies/</loc>
+    </url>
+    <url>
+      <loc>https://rwlinno.github.io/experiences</loc>
+    </url>
+    <url>
+      <loc>https://rwlinno.github.io/experiences/bytedance/</loc>
     </url>
     <url>
       <loc>https://rwlinno.github.io/links/</loc>
