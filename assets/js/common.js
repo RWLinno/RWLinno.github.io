@@ -33,6 +33,10 @@
             if (typeof value === 'string') element.setAttribute('aria-label', value);
         });
 
+        document.querySelectorAll('[data-alt-en][data-alt-zh]').forEach(function (element) {
+            element.setAttribute('alt', element.getAttribute('data-alt-' + normalizedLanguage));
+        });
+
         document.querySelectorAll('[data-lang-content]').forEach(function (element) {
             const isVisible = element.getAttribute('data-lang-content') === normalizedLanguage;
             element.hidden = !isVisible;

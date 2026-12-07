@@ -60,7 +60,7 @@ permalink: /research/
             <article class="row mb-4 border-bottom pb-4 publication-item publication-row" data-categories="{{ item.categories | join: '|' }}">
                 {% if item.cover %}
                 <div class="col-md-3 mb-3 mb-md-0">
-                    <img src="{{ item.cover | relative_url }}" alt="Cover image for {{ item.title }}" class="img-fluid rounded publication-cover" width="640" height="400" loading="lazy">
+                    {% include widgets/publication_cover.html publication=item %}
                 </div>
                 <div class="col-md-9">
                 {% else %}
@@ -73,14 +73,14 @@ permalink: /research/
                         {% if item.selected %}<span class="badge badge-success ml-2" data-i18n="publication.featured">Featured</span>{% endif %}
                         {% if item.oral %}<span class="badge badge-info ml-2" data-i18n="publication.oral">Oral</span>{% elsif item.spotlight %}<span class="badge badge-primary ml-2" data-i18n="publication.spotlight">Spotlight</span>{% endif %}
                     </h3>
-                    <p class="mb-1 small publication-authors">{% include widgets/author_list.html authors=item.authors %}</p>
+                    <p class="mb-1 small publication-authors">{% include widgets/author_list.html authors=item.authors co_first_authors=item.co_first_authors %}</p>
                     <p class="mb-1 small publication-venue"><i>{{ item.pub }}</i> · {{ item.pub_date }}</p>
                     <p class="mb-2 small text-muted publication-abstract">{{ item.abstract }}</p>
                     <div class="small publication-links">
                         {% for link in item.links %}
                         {% if link[1].url and link[1].url != "" %}
                         <a target="{{ link[1]['target'] | default: '_blank' }}" rel="noopener noreferrer" href="{{ link[1]['url'] }}" class="btn btn-sm btn-outline-primary mr-1 mb-1">
-                            {% if link[0] == "Paper" %}<span data-i18n="publication.paper">Paper</span>{% elsif link[0] == "Code" %}<span data-i18n="publication.code">Code</span>{% else %}{{ link[0] }}{% endif %}
+                            {% if link[0] == "Paper" %}<span data-i18n="publication.paper">Paper</span>{% elsif link[0] == "Code" %}<span data-i18n="publication.code">Code</span>{% elsif link[0] == "Project" %}<span data-i18n="publication.project">Project</span>{% elsif link[0] == "Resources" %}<span data-i18n="publication.resources">Resources</span>{% else %}{{ link[0] }}{% endif %}
                         </a>
                         {% endif %}
                         {% endfor %}

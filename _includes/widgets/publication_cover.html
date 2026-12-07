@@ -1,0 +1,6 @@
+{% assign paper = include.publication %}
+{% capture fallback_alt_en %}Overview figure for {{ paper.title }}{% endcapture %}
+{% capture fallback_alt_zh %}{{ paper.title }}：论文概览图{% endcapture %}
+<a href="{{ paper.cover | relative_url }}" target="_blank" rel="noopener noreferrer" class="d-block">
+    <img src="{{ paper.cover | relative_url }}" alt="{{ paper.cover_alt_en | default: fallback_alt_en | escape }}" data-alt-en="{{ paper.cover_alt_en | default: fallback_alt_en | escape }}" data-alt-zh="{{ paper.cover_alt_zh | default: fallback_alt_zh | escape }}" class="img-fluid rounded publication-cover" width="640" height="400" loading="lazy" decoding="async">
+</a>

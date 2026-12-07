@@ -10,7 +10,7 @@
                     <div class="row mb-4 border-bottom pb-3">
                         {% if item.cover %}
                         <div class="col-md-3">
-                            <img src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="img-fluid rounded">
+                            {% include widgets/publication_cover.html publication=item %}
                         </div>
                         <div class="col-md-9">
                         {% else %}
@@ -37,7 +37,7 @@
                                 <span class="badge badge-primary ml-2">Spotlight</span>
                                 {% endif %}
                             </h5>
-                            <p class="mb-1 small">{% include widgets/author_list.html authors=item.authors %}</p>
+                            <p class="mb-1 small">{% include widgets/author_list.html authors=item.authors co_first_authors=item.co_first_authors %}</p>
                             <p class="mb-1 small"><i>{{ item.pub }}</i>. {{ item.pub_date }}</p>
                             <p class="mb-2 small text-muted">{{ item.abstract }}</p>
                             

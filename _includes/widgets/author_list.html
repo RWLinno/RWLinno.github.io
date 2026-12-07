@@ -1,14 +1,20 @@
-{% assign authors = include.authors %}
-{% assign primary_name_normalized = site.data.profile.primary_name | strip | downcase %}
-{% for author in authors %}
-    {% assign author_name_normalized = author.name | default: author | strip | downcase %}
-    {% if author.url %}
-        <a href="{{ author.url }}" target="_blank" rel="noopener noreferrer">{% if author_name_normalized == primary_name_normalized %}<strong>{{ author.name }}</strong>{% else %}{{ author.name }}{% endif %}</a>{% unless forloop.last %}, {% endunless %}
-    {% else %}
-        {% if author_name_normalized == primary_name_normalized %}
-            <strong>{{ author }}</strong>{% unless forloop.last %}, {% endunless %}
-        {% else %}
-            {{ author }}{% unless forloop.last %}, {% endunless %}
-        {% endif %}
-    {% endif %}
-{% endfor %}
+{%- assign authors = include.authors -%}
+{%- assign primary_name_normalized = site.data.profile.primary_name | strip | downcase -%}
+{%- for author in authors -%}
+    {%- assign author_name = author.name | default: author -%}
+    {%- assign author_name_normalized = author_name | strip | downcase -%}
+    {%- if author.url -%}
+        <a href="{{ author.url | escape }}" target="_blank" rel="noopener noreferrer">{% if author_name_normalized == primary_name_normalized %}<strong>{{ author_name | escape }}</strong>{% else %}{{ author_name | escape }}{% endif %}</a>
+    {%- else -%}
+        {%- if author_name_normalized == primary_name_normalized -%}
+            <strong>{{ author_name | escape }}</strong>
+        {%- else -%}
+            {{ author_name | escape }}
+        {%- endif -%}
+    {%- endif -%}
+    {%- if include.co_first_authors contains author_name -%}<sup class="co-first-marker">*</sup>{%- endif -%}
+    {%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}
+{% if include.co_first_authors and include.co_first_authors.size > 0 %}
+    <span class="d-block mt-1 font-weight-bold author-contribution"><span aria-hidden="true">* </span><span data-i18n="publication.co_first_authors">Co-first authors (equal contribution)</span></span>
+{% endif %}

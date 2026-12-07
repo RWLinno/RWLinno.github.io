@@ -69,6 +69,9 @@ en:
     view_all_awards: View all awards
   publication:
     pinned: Pinned
+    co_first_authors: Co-first authors (equal contribution)
+    project: Project
+    resources: Resources
     featured: Featured
     under_review: Under Review
     oral: Oral
@@ -183,6 +186,9 @@ zh:
     view_all_awards: 查看全部荣誉
   publication:
     pinned: 置顶
+    co_first_authors: 共同第一作者（同等贡献）
+    project: 项目主页
+    resources: 资源
     featured: 精选
     under_review: 审稿中
     oral: 口头报告

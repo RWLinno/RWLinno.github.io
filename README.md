@@ -9,6 +9,7 @@ Personal academic website for **Weilin RUAN (阮炜霖)**, built with Jekyll and
 
 ## 本次更新
 
+- [x] 2026-12-07：ClueMem 的 Hao Li 与 Weilin Ruan 标注为共同第一作者，作者行显示 `*` 及中英文同等贡献说明。为 ClueMem、SEDformer、MedZERO、GenRouter、TS-Memory、MAS4TS 补充框架图，并新增机器人 ICL 综述及分类概览图；缩略图为本地 WebP、保留原比例、懒加载并支持查看大图，替代文本同步中英文。ClueMem 仅公开本人授权的 Figure 2，不上传全文；新综述按 arXiv 预印本记录，现有 5 篇置顶不变。
 - [x] 2026-12-07：新增 AAAI 2027 简短录用动态与 ClueMem 条目；论文暂未公开，不上传 PDF、不展示私有投稿链接，不改动现有置顶。主站、ByteDance 经历页和 Travel 默认打开为英文（Travel 保留显式 `?lang=zh` 链接），不再恢复旧的中文语言偏好；明暗主题记忆不受影响。
 - [x] 2026-11-24：新增 11 月“两篇论文被 KDD 2027 录用”的简短双语动态；Publications 先加入 SEDformer，录用状态及 9 位作者顺序以本人提供的录用截图为准，Paper 链接指向仍保留旧作者名单的 arXiv 版本。另一篇待提供信息后补充，不创建占位条目；现有 5 篇置顶保持不变。
 - [x] Publications 默认不置顶；仅按 Anvil → RAST → ViST → ST-LoRA → Time-VLM 的顺序展示 5 篇代表作，首页与 Research 保持一致。Anvil 按 [arXiv 预印本](https://arxiv.org/abs/2610.21882) 补齐元数据，不推断投稿或录用状态。
@@ -39,8 +40,9 @@ Personal academic website for **Weilin RUAN (阮炜霖)**, built with Jekyll and
 
 | 指标 | 当前值 | 数据来源 / 说明 |
 | --- | ---: | --- |
-| Publication records | 20 | `_publications/` 中的记录数；2026-12-07 核验 |
-| 已录用 / 已发表论文记录 | 15 | 排除 4 条 Under Review 记录与 1 条 arXiv 预印本，包含 workshop 论文；另一篇新录用 KDD 论文尚未建档，不计入记录数；2026-12-07 核验 |
+| Publication records | 21 | `_publications/` 中的记录数；2026-12-07 核验 |
+| Publications with figures | 20 / 21 | 本轮新增 7 张框架 / 概览图，合计约 754 KiB；2026-12-07 核验 |
+| 已录用 / 已发表论文记录 | 15 | 排除 4 条 Under Review 记录与 2 条 arXiv 预印本，包含 workshop 论文；另一篇新录用 KDD 论文尚未建档，不计入记录数；2026-12-07 核验 |
 | Pinned publications | 5 | Anvil、RAST、ViST、ST-LoRA、Time-VLM；2026-10-23 核验 |
 | Latest News | 28 | `_data/news.yml` 中的动态数；2026-12-07 核验 |
 | Academic service venues | 10 | Research 页统一展示为 Reviewer，不标注年份 |
@@ -48,7 +50,7 @@ Personal academic website for **Weilin RUAN (阮炜霖)**, built with Jekyll and
 | 双语核心页面 | 3 / 8 | Home、Research、Guestbook；Travel 为独立双语页面 |
 | 默认主页列表 | 6 条动态 / 3 篇论文 | 支持键盘操作的渐进展开，完整论文链接至 Research |
 | 首页运行时 JavaScript | 1 个本地脚本 | 不再加载 jQuery、Lazy、Popper、Bootstrap JS、GitHub Buttons |
-| Jekyll build | Pass | 2026-10-23 本地生产构建通过；Ruby 3.3，Jekyll 3.9.5 |
+| Jekyll build | Pass | 2026-12-07 本地生产构建通过；21 条论文、5 篇置顶与双语共同一作标注核验通过；Ruby 3.3，Jekyll 3.9.5 |
 
 ## 待审批改善建议
 
@@ -93,6 +95,8 @@ JEKYLL_ENV=production bundle exec jekyll build
 ## 内容维护约定
 
 - 新论文：在 `_publications/` 新建 front matter 记录；不要保留空的 Paper 或 Code 按钮。
+- 共同一作：在 `co_first_authors` 中填写与 `authors` 完全相同的姓名，共享作者组件生成星号及双语说明；不要在姓名中硬编码星号，以免破坏本人姓名加粗与链接。
+- 论文配图：填写 `cover`、`cover_alt_en`、`cover_alt_zh`，公开来源记录为 `cover_source`；优先使用原论文框架图或项目概览图，保留完整内容与比例，压缩为 WebP。未公开稿件只使用本人明确授权的图片，不上传原稿。
 - 论文默认不置顶（`_config.yml` 中 `pinned: false`）；只有明确选定的代表作设置 `pinned: true` 和唯一的 `pin_order`，数值越小越靠前。首页与 Research 使用同一置顶顺序，其余论文按年份倒序；保留首页默认 3 篇、展开显示 5 篇的交互。
 - 新动态：在 `_data/news.yml` 同时填写英文与人工校对后的中文。
 - 新学术服务：更新 `_data/services.yml`；统一按 Reviewer 维护，不展示年份。

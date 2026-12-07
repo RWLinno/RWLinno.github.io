@@ -102,7 +102,7 @@ i18n_title: home.page_title
                 <article class="row mb-4 publication-row {% unless forloop.last %}border-bottom pb-3{% endunless %}" data-collapsible-item>
                     {% if item.cover %}
                     <div class="col-md-3 mb-3 mb-md-0">
-                        <img src="{{ item.cover | relative_url }}" alt="Cover image for {{ item.title }}" class="img-fluid rounded publication-cover" width="640" height="400" loading="lazy">
+                        {% include widgets/publication_cover.html publication=item %}
                     </div>
                     <div class="col-md-9">
                     {% else %}
@@ -113,7 +113,7 @@ i18n_title: home.page_title
                             {% if item.pinned %}<span class="badge badge-warning ml-2" data-i18n="publication.pinned">Pinned</span>{% endif %}
                             {% if item.status %}<span class="badge badge-info ml-2"{% if item.status == "Under Review" %} data-i18n="publication.under_review"{% endif %}>{{ item.status }}</span>{% endif %}
                         </h3>
-                        <p class="mb-1 small">{% include widgets/author_list.html authors=item.authors %}</p>
+                        <p class="mb-1 small">{% include widgets/author_list.html authors=item.authors co_first_authors=item.co_first_authors %}</p>
                         <p class="mb-1 small"><i>{{ item.pub }}</i>. {{ item.pub_date }}</p>
                         <p class="small mb-0 publication-links">
                             {% for link in item.links %}
