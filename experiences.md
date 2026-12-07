@@ -17,8 +17,22 @@ navbar_title: Experiences
                 <div class="row mb-4">
                     <div class="col">
                         <h2 class="h5"><span data-lang-content="en">Algorithm Researcher, Foundation Models / Simulation</span><span data-lang-content="zh">算法研究员 · 基础模型与仿真</span></h2>
-                        <p class="text-muted"><span data-lang-content="en">Knowin AI Inc. (Shenzhen) | September 2025 - Present</span><span data-lang-content="zh">Knowin AI（深圳）｜2025 年 9 月至今</span></p>
-                        <p><span data-lang-content="en">Building embodied data synthesis and validation pipelines spanning multi-agent VQA/CoT cleaning, 2D/3D scene-graph reasoning, and data flywheels. Established an embodied perception evaluation framework across real-world tasks and simulation benchmarks; trained and distilled GSA models on 5M+ curated samples with LoRA and GKD; optimized concurrent VLM inference and generalizable CoT reasoning; evaluated SOTA embodied VLA models and explored improvement paths.</span><span data-lang-content="zh">构建具身数据合成与验证流程，涵盖多智能体 VQA/CoT 清洗、2D/3D 场景图推理和数据迭代。建立覆盖真实任务与仿真基准的具身感知评测框架；使用 LoRA 和 GKD，在 500 万余条精选样本上训练、蒸馏 GSA 模型；优化 VLM 并发推理与可泛化的思维链推理，并评估前沿具身 VLA 模型及改进方向。</span></p>
+                        <p class="text-muted"><span data-lang-content="en">Knowin AI Inc. (Shenzhen) | September 2025 - Present</span><span data-lang-content="zh">诺因智能（深圳）｜2025 年 9 月至今</span></p>
+                        <p class="knowin-summary">{% include experience_text.html text=site.data.knowin.summary metrics=site.data.metrics.knowin %}</p>
+                        <ul class="knowin-highlights pl-4 mb-0">
+                            {% for highlight in site.data.knowin.highlights %}
+                            <li class="mb-2">{% include experience_text.html text=highlight metrics=site.data.metrics.knowin %}</li>
+                            {% endfor %}
+                        </ul>
+                        <a class="byte-experience-entry" href="{{ '/experiences/knowin/' | relative_url }}">
+                            <div>
+                                <span class="entry-kicker"><span data-lang-content="en">Knowin · Embodied AI research</span><span data-lang-content="zh">诺因智能 · 具身智能研究</span></span>
+                                <strong>{% include experience_text.html text=site.data.knowin.entry_title %}</strong>
+                                <p>{% include experience_text.html text=site.data.knowin.entry_description %}</p>
+                                <span class="entry-action">{% include experience_text.html text=site.data.knowin.entry_action %}</span>
+                            </div>
+                            <div class="entry-diagram" aria-hidden="true"><span><span data-lang-content="en">Data & evaluation</span><span data-lang-content="zh">数据与评测</span></span><i></i><b><span data-lang-content="en">Foundation models</span><span data-lang-content="zh">基础模型</span></b><i></i><span><span data-lang-content="en">Simulation policies</span><span data-lang-content="zh">仿真策略</span></span></div>
+                        </a>
                     </div>
                 </div>
                 <div class="row mb-4">

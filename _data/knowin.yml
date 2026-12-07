@@ -1,0 +1,214 @@
+summary:
+  en: "I develop embodied foundation models for spatial understanding and robot manipulation, focusing on post-training, evaluation, simulation policies, and data scale-up."
+  zh: "主要从事面向空间理解与机器人操作的具身基础模型研发，负责模型后训练与评测、仿真策略及数据规模化。"
+highlights:
+  - en: "Led Knowin’s first Router-MoL and MOPD projects and trained and distilled a {student_size} spatial model. Router achieved the highest reported average ({router_average}) across {router_benchmarks} public VLM benchmarks among the models compared in the paper."
+    zh: "主导诺因智能内部首个 Router-MoL 与 MOPD 项目，完成 {student_size} 空间模型训练与蒸馏。Router 在 {router_benchmarks} 项公开 VLM 基准上的平均成绩为 {router_average}，位居论文对比模型首位。"
+  - en: "Built distributed training and evaluation workflows spanning SFT, LoRA, distillation and concurrent VLM inference, with {evaluation_metrics} public/ID/OOD metrics to assess capability gains and retention."
+    zh: "搭建分布式训练与评测流程，覆盖 SFT、LoRA、蒸馏和 VLM 并发推理；以 {evaluation_metrics} 项公开、分布内及分布外指标跟踪能力提升与保持情况。"
+  - en: "Developed multi-agent VQA/CoT validation and 2D/3D scene-graph pipelines: a {anvil_records}-record spatial corpus ({anvil_heldout} held out), {spatial_qa} spatial QA records delivered, and {stereo_pairs} stereo pairs with matched geometry."
+    zh: "构建多智能体 VQA/CoT 校验与 2D/3D 场景图数据管线：形成 {anvil_records}条空间语料（含 {anvil_heldout}条留出数据），交付 {spatial_qa}条空间 QA，以及 {stereo_pairs}组 RGB 与几何配套的双目数据。"
+  - en: "Built physics-based failure/recovery data generation, ACT and autoregressive policy workflows, and memory-conditioned execution; reproduced the G0.5 baseline on {robodojo_tasks} RoboDojo tasks across {robodojo_seeds} seeds."
+    zh: "开发物理仿真的失败/恢复数据生成、ACT 与自回归策略训练及记忆条件执行流程；完成 G0.5 在 RoboDojo {robodojo_tasks} 个任务、{robodojo_seeds} 个随机种子上的基线复现。"
+entry_title:
+  en: "From spatial understanding to robot behavior"
+  zh: "从空间理解，到机器人执行"
+entry_description:
+  en: "Explore the models, experiments, simulation workflows and data systems behind the research."
+  zh: "展开查看模型方法、训练评测、仿真执行与规模化数据系统。"
+entry_action:
+  en: "Explore the research experience"
+  zh: "查看详细研究经历"
+title:
+  en: "Embodied models, training, simulation and data"
+  zh: "具身模型、训练评测、仿真与数据"
+intro:
+  en: "At Knowin, I develop embodied foundation models for spatial understanding and robot manipulation. I work on post-training and evaluation, simulation policies, and data production, from early VQA validation and business cases to LoRA routing, model distillation and continuous simulation pipelines."
+  zh: "在诺因智能，我主要研发面向空间理解与机器人操作的具身基础模型，负责后训练与评测、仿真策略及数据生产。工作从早期 VQA 校验和业务场景方案，逐步扩展到 LoRA 路由、模型蒸馏与持续运行的仿真数产管线。"
+role:
+  en: "Algorithm Researcher · Joint PhD training"
+  zh: "算法研究员 · 博士联合培养"
+period:
+  en: "September 2025 — Present · Shenzhen"
+  zh: "2025 年 9 月至今 · 深圳"
+labels:
+  back: {en: "All experiences", zh: "全部经历"}
+  home: {en: "Experiences", zh: "经历"}
+  skip: {en: "Skip to content", zh: "跳至正文"}
+  contents: {en: "On this page", zh: "阅读导航"}
+  preview: {en: "Local review", zh: "本地审阅"}
+  explore: {en: "Explore the work", zh: "查看研究工作"}
+  research: {en: "Research & publications", zh: "研究与论文"}
+  approach: {en: "My work", zh: "我的工作"}
+  result: {en: "Delivered", zh: "交付与产出"}
+  details: {en: "Technical detail & scope", zh: "技术细节与完成范围"}
+  project: {en: "Public project", zh: "公开项目"}
+  metrics: {en: "Results and scope", zh: "结果与范围"}
+  updated: {en: "Evidence snapshot", zh: "数据核验快照"}
+  top: {en: "Back to top", zh: "回到顶部"}
+  workflow: {en: "From an experiment to a testable result", zh: "把实验接到可检验的结果"}
+  workflow_note: {en: "Each stage keeps its inputs, outputs and validation criteria explicit.", zh: "每一阶段保留输入、产物与明确的验证标准。"}
+  workflow_steps:
+    - {en: "Generate & validate data", zh: "生成与校验数据"}
+    - {en: "Train, distill & route", zh: "训练、蒸馏与路由"}
+    - {en: "Evaluate & diagnose", zh: "评测与诊断"}
+    - {en: "Execute policies in simulation", zh: "仿真中的策略执行"}
+sections:
+  - id: models
+    nav: {en: "Foundation models", zh: "基础模型"}
+    title: {en: "Spatial models, expert routing and policy memory", zh: "空间模型、专家路由与策略记忆"}
+    intro:
+      en: "I led three connected research projects: Anvil for embodied spatial learning, KnowinRouter for capability and evidence selection, and KnowinMem for memory-conditioned robot policies. They address different parts of the model-to-action path."
+      zh: "我主导了三个相互关联的研究项目：Anvil 面向具身空间学习，KnowinRouter 研究能力与证据的选择，KnowinMem 探索记忆条件机器人策略，分别处理从模型到执行过程中的不同问题。"
+    projects:
+      - name: Anvil
+        subtitle: {en: "Spatial learning with verified data", zh: "基于可验证数据的空间学习"}
+        work:
+          en: "Built a data flywheel spanning generation, validation and repair; organized grounding, spatial relations and action-affordance supervision, and trained and distilled a 9B spatial model."
+          zh: "构建覆盖生成、校验与修复的数据飞轮，组织定位、空间关系与动作可供性监督，开展 9B 空间模型的训练与蒸馏。"
+        outcome:
+          en: "Released model weights, code and a public annotation subset, with separate training and held-out partitions and evaluation on seven public benchmarks."
+          zh: "发布模型权重、代码及可公开标注子集，隔离训练与留出数据，并完成七个公开基准的评测。"
+        detail:
+          en: "The corpus spans 160K images and 11 native task forms. Source-linked validation checks structure, geometry and answer consistency; public annotations do not include the original images. Corpus size is distinct from SpaceGauge's later simulation-data deliveries."
+          zh: "语料覆盖 16 万张图像与 11 类原生任务。校验关联原始来源，检查结构、几何与答案一致性；公开标注不包含原始图像。此处语料规模与后续 SpaceGauge 仿真数据交付量分别统计。"
+        metric_keys: [anvil_records, student_size]
+        url: "https://knowin-29.github.io/Anvil.github.io/"
+      - name: KnowinRouter
+        subtitle: {en: "Joint expert and evidence routing", zh: "专家与证据的联合路由"}
+        work:
+          en: "Developed capability-specific LoRA experts on a shared backbone and a routing workflow that selects both an expert and supporting evidence before producing an answer."
+          zh: "在共享基座上构建能力专属 LoRA 专家，设计同时选择专家与支撑证据的路由流程，再基于校验后的证据生成回答。"
+        outcome:
+          en: "Implemented expert routing, evidence validation and matched controls. Router reports the highest mean across ten public VLM benchmarks among the paper’s compared models; released the workflow code and a CPU demonstration."
+          zh: "实现专家路由、证据校验与配对对照。Router 在十项公开 VLM 基准上的报告均分位居论文对比模型首位；发布工作流代码及 CPU 演示。"
+        detail:
+          en: "Three capability adapters share an 8B backbone. Experiments separate expert selection from evidence effects. The public code demonstrates the workflow; it does not include the original research weights, data or predictions, and is not a complete numerical reproduction."
+          zh: "三个能力适配器共享 8B 基座，实验区分专家选择与证据引入的作用。公开代码用于展示工作流程，不包含原研究权重、数据与预测记录，不等同于完整数值复现。"
+        metric_keys: [router_average, router_benchmarks]
+        url: "https://knowin-29.github.io/KnowinRouter.github.io/"
+      - name: KnowinMem
+        subtitle: {en: "Memory-conditioned robot policies", zh: "记忆条件机器人策略"}
+        work:
+          en: "Developed success/failure memory retrieval, condition injection and policy adapters; studied how prior experience affects execution and recovery under matched layouts and attempt budgets."
+          zh: "研发成败记忆检索、条件注入与策略适配器，在匹配布局和尝试预算下研究历史经验对执行及失败恢复的作用。"
+        outcome:
+          en: "Built training and evaluation workflows across LIBERO, RoboDojo and RoboTwin, with task-level results, failure analysis and linked rollout videos."
+          zh: "建立跨 LIBERO、RoboDojo 与 RoboTwin 的训练评测流程，提供任务级结果、失败分析与对应执行视频。"
+        detail:
+          en: "The evaluation distinguishes nominal execution, recovery and memory controls. Existing results do not establish a consistent overall advantage over strong baselines; the larger paired-condition evaluation is not yet complete."
+          zh: "评测区分正常执行、失败恢复与记忆对照。现有结果尚未证明相对强基线的稳定整体优势，更大规模的配对条件评测仍未全部完成。"
+        url: "https://knowin-29.github.io/KnowinMem/"
+  - id: training
+    nav: {en: "Training & evaluation", zh: "训练评测"}
+    title: {en: "Post-training and capability evaluation", zh: "后训练与能力评测"}
+    intro:
+      en: "Beyond a single checkpoint, I built the workflow for preparing data, running distributed training, evaluating model changes and diagnosing regressions. GSA and SpaceGauge connect model development to repeatable experiments."
+      zh: "除了产出单个 checkpoint，我也搭建了从数据准备、分布式训练到版本对比和退化诊断的工作流程，让 GSA 与 SpaceGauge 的模型迭代对应可重复检查的实验。"
+    items:
+      - title: {en: "Data preparation and post-training", zh: "数据准备与后训练"}
+        body:
+          en: "Audited source mixtures for duplicated samples, repeated templates and broken image paths. Built full-parameter SFT and LoRA workflows for 27B/9B models with multi-node DeepSpeed training and checkpoint recovery; later trained and distilled the released 9B Anvil model."
+          zh: "审查多源配比中的重复样本、模板膨胀与图像路径失效，搭建 27B/9B 模型的全参数 SFT、LoRA、多机 DeepSpeed 训练和断点恢复流程；后续完成已发布 9B Anvil 模型的训练与蒸馏。"
+      - title: {en: "Evaluate capability and retention together", zh: "同时评测能力学习与通用保持"}
+        body:
+          en: "Built scoring for grounding, points, attributes and spatial reasoning, and a versioned public/ID/OOD evaluation suite. Completed SpaceGauge SFT-521 evaluation across 10 public, 7 in-distribution and 6 historical out-of-distribution metrics."
+          zh: "实现定位、点预测、属性与空间推理评分，建立版本化公开/ID/OOD 评测体系。SpaceGauge SFT-521 已完成 10 项公开、7 项分布内及 6 项历史分布外指标评测。"
+      - title: {en: "Business-log evaluation and regression diagnosis", zh: "业务日志评测与退化诊断"}
+        body:
+          en: "Prepared a 10K-case evaluation set from a 100K business-log pool, with task-specific scoring for boxes, points, attributes and free-form answers. Compared checkpoints on general and embodied tasks to identify capability conflicts and forgetting."
+          zh: "从 10 万条业务日志池中整理 1 万条评测集，为框、点、属性及开放式回答设置对应评分；结合通用与具身任务比较 checkpoint，定位能力冲突与遗忘。"
+      - title: {en: "Inference and experiment reliability", zh: "推理与实验可靠性"}
+        body:
+          en: "Worked on concurrent VLM inference, resumable evaluation and interactive result dashboards. Bound checkpoints, datasets and predictions to explicit versions, retained failed runs, and used controlled diagnostics to inspect scale, depth and camera-calibration errors."
+          zh: "开展 VLM 并发推理、可接续评测与交互看板开发，绑定权重、数据及预测版本，保留失败记录，并通过控制变量诊断定位尺度、深度与相机标定相关误差。"
+    note:
+      en: "The 23 entries are evaluation metrics, not 23 independent benchmarks. A completed run is not evidence of universal improvement: scale/depth regressions and known data-overlap limits remain visible alongside aggregate scores."
+      zh: "23 项指评测指标，而非 23 个独立 Benchmark。运行完成不等于全面提升：尺度、深度退化及已知数据重叠限制与汇总成绩一起保留。"
+    metric_keys: [evaluation_metrics]
+  - id: simulation
+    nav: {en: "Simulation policies", zh: "仿真策略"}
+    title: {en: "Failure data, policy training and closed-loop evaluation", zh: "失败数据、策略训练与闭环评测"}
+    intro:
+      en: "I built simulation workflows that turn scene states and model outputs into executable trajectories, then evaluate task success. This includes controlled failure injection, recovery data, policy training and repeatable rollouts across several benchmarks."
+      zh: "我搭建仿真流程，将场景状态与模型输出转换为可执行轨迹，再核验任务结果。工作包括受控失败注入、恢复数据、策略训练，以及多个基准上的可重复闭环评测。"
+    steps:
+      - title: {en: "Define a controlled case", zh: "定义可控情境"}
+        body: {en: "Freeze the scene, object pose and nominal reference.", zh: "固定场景、物体位姿与正常执行对照。"}
+      - title: {en: "Inject a physical failure", zh: "注入物理失败"}
+        body: {en: "Vary grasp, grip force, contact, obstacles or release.", zh: "改变抓取、夹持力、接触、障碍或释放条件。"}
+      - title: {en: "Verify the trajectory", zh: "验证实际轨迹"}
+        body: {en: "Check states and events, not just the requested perturbation.", zh: "从状态与事件判断结果，而不只看注入指令。"}
+      - title: {en: "Evaluate the policy", zh: "评测闭环策略"}
+        body: {en: "Compare final success, stability and held-out behavior.", zh: "核对最终成功、稳定性及留出场景表现。"}
+    items:
+      - title: {en: "Failure synthesis and automatic verification", zh: "失败合成与自动验证"}
+        body:
+          en: "Extended InternDataEngine with typed failure specifications and automatic checks for missed contact, lost contact, unintended pressing and blocked motion. Generated nominal/failure pairs from the same initial state, and collected recovery trajectories with physics-based outcome checks."
+          zh: "为 InternDataEngine 扩展结构化失败规格及自动验证器，覆盖未接触、接触丢失、误压和运动受阻；从相同初始状态生成正常/失败配对轨迹，并采集恢复轨迹、核验物理结果。"
+      - title: {en: "From datasets to policy rollouts", zh: "从轨迹数据到策略执行"}
+        body:
+          en: "Built parallel Isaac/Genesis collection and LeRobot v3 exports, aligning camera keys, coordinate frames and robot-specific state/action definitions. Integrated ACT training, autoregressive action tokenization with VQ-VAE/GPT, and G0.5 fine-tuning with native policy rollouts."
+          zh: "建设 Isaac/Genesis 并行采集与 LeRobot v3 导出，对齐相机键、坐标系及不同机器人本体的状态/动作定义；接入 ACT 训练、VQ-VAE/GPT 自回归动作建模，以及 G0.5 微调与原生策略执行。"
+      - title: {en: "Baseline reproduction and failure analysis", zh: "基线复现与失败分析"}
+        body:
+          en: "Reproduced the G0.5 baseline on 54 RoboDojo tasks across three seeds and 6,300 resets. Extended evaluation work to RoboColiseum and memory-conditioned policies, keeping per-task outcomes and rollout videos aligned."
+          zh: "完成 G0.5 在 RoboDojo 54 个任务、3 个随机种子、6,300 次重置上的基线复现；进一步开展 RoboColiseum 与记忆条件策略评测，保持任务结果与执行视频对应。"
+      - title: {en: "Policy adapters and diagnostic controls", zh: "策略适配与诊断对照"}
+        body:
+          en: "Built a policy-server wrapper for memory retrieval and action constraints. Verified unchanged pass-through behavior, instrumented module activation, and traced silent interface mismatches that had invalidated an early ablation. Added task-level evaluation on LIBERO and RoboColiseum."
+          zh: "开发用于记忆检索和动作约束的策略服务适配层，验证透传行为、记录模块生效计数，并定位使早期消融失效的静默接口错误；补充 LIBERO 与 RoboColiseum 的任务级评测。"
+    note:
+      en: "A successfully generated failure case is not a successful robot task. Baseline reproduction, policy fine-tuning and measured improvement are reported as separate outcomes."
+      zh: "成功生成失败样本，并不等于机器人任务成功；基线复现、策略微调与实际效果提升分别记录。"
+  - id: scale
+    nav: {en: "Data scale-up", zh: "数据规模化"}
+    title: {en: "Validated multimodal data at scale", zh: "规模化多模态数据生成与校验"}
+    intro:
+      en: "I built data production around explicit geometry, reproducible scenes and validation rules. The pipeline grew from VQA cleaning and spatial samples into continuous Blender production, stereo geometry and versioned delivery."
+      zh: "围绕明确的几何定义、可复现的场景与校验规则建设数据系统，从 VQA 清洗与空间样例逐步扩展到 Blender 持续生产、双目几何及版本化交付。"
+    items:
+      - title: {en: "Generate multiple forms of spatial supervision", zh: "生成多种空间监督"}
+        body:
+          en: "Built RGB/depth/instance-label and camera-calibration exports, metric geometry QA, object-motion pairs and camera-motion multi-view tasks. Added controlled variation in assets, lighting, viewpoints and object configurations."
+          zh: "构建 RGB、深度、实例标注与相机标定导出，生成米制几何 QA、物体运动对和相机运动多视角任务，并控制资产、光照、视角与物体布局变化。"
+      - title: {en: "Validate before assembling training data", zh: "先校验，再组织训练数据"}
+        body:
+          en: "Developed multi-agent VQA/CoT cleaning with rule checks, multimodal judges and point/answer/negative-pair consistency tests. Extended the workflow to 2D/3D scene graphs, spatial relations and hard-case mining, with visual review tools and scene-level train/test separation."
+          zh: "研发多智能体 VQA/CoT 清洗，结合规则、多模态评判及点预测/问答/扰动负例的一致性校验；扩展到 2D/3D 场景图、空间关系与难例挖掘，配套可视化复核及场景级训练/测试划分。"
+      - title: {en: "Temporal supervision from robot video", zh: "从机器人视频构造时序监督"}
+        body:
+          en: "Built action-recognition and temporal-ordering QA from robot and activity videos, including a 22,708-example generation run and a separate 5K ALFRED-style set. Standardized mixed image/video data for training and kept source and split provenance."
+          zh: "从机器人及活动视频构造动作识别与时序排序 QA，完成一批 22,708 条样本及独立的 5,000 条 ALFRED 风格数据；统一图像/视频混合训练格式，保留来源与划分记录。"
+      - title: {en: "Deliver traceable data at scale", zh: "规模化交付与追溯"}
+        body:
+          en: "Implemented resumable workers, incremental cleaning, batch manifests, checksums and object-storage read-back. Built dashboards for production, inspection and training; stereo work adds matched RGB, calibration, object-layer depth and disparity, with real-sensor reference collection for realism studies."
+          zh: "实现可接续生产、增量清洗、批次清单、文件校验与对象存储回读，并建设生产、抽检和训练看板；双目工作补齐同源 RGB、标定、逐物体层深度与视差，采集真机参考用于真实风格研究。"
+      - title: {en: "Stereo scenes and sensor references", zh: "双目场景与真机参考"}
+        body:
+          en: "Built a 10K-pair household stereo delivery covering 12 room/area categories, five difficult visual conditions and four camera baselines. Defined per-object depth layers and checks for transparency, calibration and disparity; documented temporal-noise capture and fitting requirements for sensor-style rendering."
+          zh: "完成 1 万组家庭双目数据交付，覆盖 12 类空间区域、5 类视觉难点与 4 档相机基线；定义逐物体深度层及透明物体、标定、视差检查，编写真机时域噪声采集与拟合规范，用于传感器风格渲染。"
+    metric_keys: [spatial_qa, stereo_pairs]
+    note:
+      en: "These are distinct delivery stages, not a combined training-set size. Spatial QA delivery does not mean every record has been consumed by a model. Stereo geometry completion does not imply uniform strict image-quality approval or downstream training sign-off; sensor-noise calibration remains incomplete."
+      zh: "这些是不同阶段的交付成果，不能相加为训练集总量。空间 QA 已交付不代表全部被模型消费；双目几何齐备不等于统一严格画质验收或下游训练签收，传感器噪声标定仍未完成。"
+  - id: applications
+    nav: {en: "Applied visual reasoning", zh: "业务视觉推理"}
+    title: {en: "Appliance-state reasoning and cluttered grasp planning", zh: "家电状态识别与遮挡抓取规划"}
+    intro:
+      en: "Early business cases gave the data and model work concrete failure modes to address: reading appliance controls, distinguishing genuine obstacles and producing usable action plans."
+      zh: "早期业务场景为后续数据与模型研发提供了具体问题：读懂家电控件、区分真正的障碍物，并输出可执行的动作计划。"
+    items:
+      - title: {en: "Washer-control reasoning", zh: "洗衣机旋钮状态识别"}
+        body:
+          en: "Developed a staged visual-reasoning workflow with control-panel rules, geometric cues and answer verification. The documented internal test reached 94/106 correct (88.7%); image-generation and segmentation variants were evaluated separately rather than assumed to help."
+          zh: "开发分阶段视觉推理流程，结合面板规则、几何线索与答案校验；文档记录的内部测试达到 94/106 正确（88.7%）。同时比较图像生成、分割等方案，依据实测结果选择有效步骤。"
+      - title: {en: "Rearrange2Pick", zh: "遮挡抓取规划 Rearrange2Pick"}
+        body:
+          en: "Built scene analysis, obstacle reasoning, detection and structured-plan validation. Iterated the planner to reduce unnecessary steps and calls; the documented ten-image test passed output checks within three seconds per case. This measures planning latency and validity, not physical grasp success."
+          zh: "搭建场景分析、障碍推理、目标检测与结构化计划校验流程，减少不必要的动作和模型调用；文档中的十图测试均通过输出检查，单例耗时在三秒以内。该结果衡量规划时延与输出有效性，不代表真机抓取成功率。"
+closing:
+  title: {en: "Research that stays connected to execution", zh: "让研究始终连接实际执行"}
+  body:
+    en: "The common thread is turning a model idea into something that can be trained, tested and inspected: explicit data contracts, controlled experiments, physical rollouts and reusable engineering. Public research links document selected projects; company-internal datasets, interfaces and operational details are not reproduced here."
+    zh: "这些工作的共同点，是把模型想法变成能训练、能检验、能复查的实现：明确的数据约定、受控实验、物理执行与可复用工程。公开研究链接展示代表项目；这里不复刻公司内部数据、界面及运行细节。"

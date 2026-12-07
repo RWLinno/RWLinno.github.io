@@ -5,3 +5,53 @@ last_verified_zh: "2026年9月8日"
 citations: "200+"
 awards: "20+"
 blog_followers: "3600+"
+
+# Knowin figures describe separate artifacts/stages; never add them together.
+knowin:
+  last_verified: "2026-12-07"
+  router_average:
+    value: "74.7"
+    label: {en: "Router general VLM average", zh: "Router 通用 VLM 均分"}
+    scope: {en: "Highest paper-reported mean among the 12 models in Table 1; not first on every benchmark or a global SOTA claim.", zh: "论文表 1 中 12 个对比模型的最高报告均分；非每项第一，也非全局 SOTA 声明。"}
+    source: "https://knowin-29.github.io/KnowinRouter.github.io/assets/paper_results.json"
+  router_benchmarks:
+    value: "10"
+    label: {en: "Public VLM benchmarks", zh: "公开 VLM 基准"}
+    scope: {en: "Separate general VLM suite; distinct from the six embodied QA tasks and SpaceGauge's evaluation metrics.", zh: "独立通用 VLM 评测组；区别于六项具身 QA 任务与 SpaceGauge 评测指标。"}
+  anvil_records:
+    value: "5.8M"
+    value_zh: "580 万"
+    label: {en: "Anvil spatial records", zh: "Anvil 空间记录"}
+    scope: {en: "Corpus size; training and held-out partitions kept separate.", zh: "语料规模；训练与留出划分分别保留。"}
+  anvil_heldout:
+    value: "580K"
+    value_zh: "58 万"
+    label: {en: "Anvil held-out evaluation records", zh: "Anvil 留出评测记录"}
+    scope: {en: "Held-out portion of the 5.8M corpus; not additional training data or the smaller public annotation subset.", zh: "580 万条语料中的留出部分；非额外训练数据，也非较小的公开标注子集。"}
+    source: "https://knowin-29.github.io/Anvil.github.io/"
+  student_size:
+    value: "9B"
+    label: {en: "Released Anvil model", zh: "已发布 Anvil 模型"}
+    scope: {en: "Trained and distilled spatial model.", zh: "完成训练与蒸馏的空间模型。"}
+  evaluation_metrics:
+    value: "23"
+    label: {en: "SpaceGauge evaluation metrics", zh: "SpaceGauge 评测指标"}
+    scope: {en: "10 public + 7 ID + 6 historical OOD; SFT-521 endpoint.", zh: "10 项公开 + 7 项 ID + 6 项历史 OOD；SFT-521 终点。"}
+  spatial_qa:
+    value: "6.4M"
+    value_zh: "640 万"
+    label: {en: "Spatial QA records delivered", zh: "已交付空间 QA"}
+    scope: {en: "6,407,713 records delivered to object storage; not model-consumption count.", zh: "6,407,713 条已交付对象存储；非模型训练消费量。"}
+  stereo_pairs:
+    value: "10K"
+    value_zh: "1 万"
+    label: {en: "Stereo pairs with geometry", zh: "双目及几何配套样本"}
+    scope: {en: "Same-source RGB, calibration and geometry; training sign-off tracked separately.", zh: "同源 RGB、标定与几何齐备；训练签收另计。"}
+  robodojo_tasks:
+    value: "54"
+    label: {en: "RoboDojo baseline tasks", zh: "RoboDojo 基线任务"}
+    scope: {en: "G0.5 baseline reproduction; not a policy-improvement claim.", zh: "G0.5 基线复现；非策略提升结论。"}
+  robodojo_seeds:
+    value: "3"
+    label: {en: "RoboDojo evaluation seeds", zh: "RoboDojo 评测随机种子"}
+    scope: {en: "Three-seed baseline evaluation across 54 tasks; not three independent benchmarks.", zh: "54 个任务上的三种子基线评测；非三个独立基准。"}

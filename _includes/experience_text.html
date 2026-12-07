@@ -1,0 +1,12 @@
+{%- assign text_en = include.text.en -%}
+{%- assign text_zh = include.text.zh -%}
+{%- for metric in include.metrics -%}
+    {%- assign figure = metric[1] -%}
+    {%- if figure.value -%}
+        {%- assign token = metric[0] | prepend: '{' | append: '}' -%}
+        {%- assign value_zh = figure.value_zh | default: figure.value -%}
+        {%- assign text_en = text_en | replace: token, figure.value -%}
+        {%- assign text_zh = text_zh | replace: token, value_zh -%}
+    {%- endif -%}
+{%- endfor -%}
+<span class="en" lang="en" data-lang-content="en">{{ text_en | escape }}</span><span class="zh" lang="zh-CN" data-lang-content="zh">{{ text_zh | escape }}</span>

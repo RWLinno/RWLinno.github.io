@@ -9,6 +9,7 @@ Personal academic website for **Weilin RUAN (阮炜霖)**, built with Jekyll and
 
 ## 本次更新
 
+- [x] 2026-12-07：经本人确认，发布 Knowin 双语概要卡片并接通 `/experiences/knowin/` 详情页，恢复页面构建与 sitemap。中文公司名统一为“诺因智能”；内容按主要职责、模型、训练评测、数据规模化、仿真策略与业务视觉推理组织。指标由 `_data/metrics.yml` 维护，保留论文对比范围，区分语料、留出集、交付量、基线复现与模型提升。原始飞书资料和逐项证据留在仓库外，未核验的附件不作为新成绩依据；ByteDance 内容及线上正式 CV PDF 不变。
 - [x] 2026-12-07：ClueMem 的 Hao Li 与 Weilin Ruan 标注为共同第一作者，作者行显示 `*` 及中英文同等贡献说明。为 ClueMem、SEDformer、MedZERO、GenRouter、TS-Memory、MAS4TS 补充框架图，并新增机器人 ICL 综述及分类概览图；缩略图为本地 WebP、保留原比例、懒加载并支持查看大图，替代文本同步中英文。ClueMem 仅公开本人授权的 Figure 2，不上传全文；新综述按 arXiv 预印本记录，现有 5 篇置顶不变。
 - [x] 2026-12-07：新增 AAAI 2027 简短录用动态与 ClueMem 条目；论文暂未公开，不上传 PDF、不展示私有投稿链接，不改动现有置顶。主站、ByteDance 经历页和 Travel 默认打开为英文（Travel 保留显式 `?lang=zh` 链接），不再恢复旧的中文语言偏好；明暗主题记忆不受影响。
 - [x] 2026-11-24：新增 11 月“两篇论文被 KDD 2027 录用”的简短双语动态；Publications 先加入 SEDformer，录用状态及 9 位作者顺序以本人提供的录用截图为准，Paper 链接指向仍保留旧作者名单的 arXiv 版本。另一篇待提供信息后补充，不创建占位条目；现有 5 篇置顶保持不变。
@@ -102,6 +103,7 @@ JEKYLL_ENV=production bundle exec jekyll build
 - 新学术服务：更新 `_data/services.yml`；统一按 Reviewer 维护，不展示年份。
 - 新界面文案：在 `_data/i18n.yml` 同时补充 `en` 与 `zh`，并在页面使用 `data-i18n`。
 - 新的长期统计：只更新 `_data/metrics.yml`，并在需要时同步重新生成 CV，避免在页面和 README 中重复硬编码。
+- Knowin 经历：`experiences.md` 展示双语概要与详情入口；`_data/knowin.yml` 的 `summary` 先说明职责，`highlights` 列代表成绩，`sections` 维护详情。概要用 `{metric_key}` 引用 `_data/metrics.yml` 的 `knowin` 指标，可用 `value_zh` 提供中文数量单位。详情在 `experiences/knowin/`，专属资源在 `assets/knowin/`，复用 ByteDance 的字体、配色和阅读布局；页面默认英文，支持中文与明暗切换。新增实质内容仍须本人审核。原始证据、服务器路径及内部资料留在仓库外；未逐项核验的嵌入表格、图片和附件不得作为新成绩依据。
 
 ## 主题、访客地图与留言板
 

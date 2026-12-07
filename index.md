@@ -21,7 +21,7 @@ i18n_title: home.page_title
                             <div data-lang-content="en"><strong>The Chinese University of Hong Kong</strong> - Computer Science and Engineering</div>
                             <div data-lang-content="zh"><strong>香港中文大学</strong> - 计算机科学与工程系</div>
                             <small class="text-muted" data-lang-content="en">Supervised by <a href="https://www.cse.cuhk.edu.hk/~jcheng/" target="_blank" rel="noopener noreferrer">Prof. James Cheng</a> | Joint training with <a href="https://knowin.ai" target="_blank" rel="noopener noreferrer">Knowin AI</a></small>
-                            <small class="text-muted" data-lang-content="zh">导师：<a href="https://www.cse.cuhk.edu.hk/~jcheng/" target="_blank" rel="noopener noreferrer">Prof. James Cheng</a>｜与<a href="https://knowin.ai" target="_blank" rel="noopener noreferrer">知见智能</a>联合培养</small>
+                            <small class="text-muted" data-lang-content="zh">导师：<a href="https://www.cse.cuhk.edu.hk/~jcheng/" target="_blank" rel="noopener noreferrer">Prof. James Cheng</a>｜与<a href="https://knowin.ai" target="_blank" rel="noopener noreferrer">诺因智能</a>联合培养</small>
                         </div>
                         <span class="badge badge-pill badge-secondary education-date" data-lang-content="en">Aug 2026 - Present</span>
                         <span class="badge badge-pill badge-secondary education-date" data-lang-content="zh">2026年8月 - 至今</span>
