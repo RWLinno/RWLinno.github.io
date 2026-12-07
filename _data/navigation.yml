@@ -17,7 +17,7 @@ pages:
 #  url: /daily-challenges
 - name: Experiences
   i18n_key: nav.experiences
-  url: /experiences
+  url: /experiences/
 - name: Links
   i18n_key: nav.links
   url: /links 

@@ -41,7 +41,10 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
-          
+
+      - name: Check experience routes
+        run: bundle exec ruby .github/scripts/check_experience_routes.rb _site
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 

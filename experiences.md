@@ -3,6 +3,9 @@ layout: default
 title: Experiences
 i18n_title: nav.experiences
 navbar_title: Experiences
+permalink: /experiences/
+redirect_from:
+  - /experiences.html
 ---
 
 <link rel="stylesheet" href="{{ '/assets/bytedance/entry.css' | relative_url }}">
