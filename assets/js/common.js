@@ -19,7 +19,7 @@
         return document.documentElement.lang.toLowerCase().startsWith('zh') ? 'zh' : 'en';
     }
 
-    function applyLanguage(language, persist) {
+    function applyLanguage(language) {
         const normalizedLanguage = language === 'zh' ? 'zh' : 'en';
         document.documentElement.lang = normalizedLanguage === 'zh' ? 'zh-CN' : 'en';
 
@@ -49,14 +49,6 @@
         const translatedTitle = titleKey && lookup(normalizedLanguage, titleKey);
         if (translatedTitle) document.title = translatedTitle + ' - Weilin RUAN';
 
-        if (persist !== false) {
-            try {
-                localStorage.setItem('rwlinno-language', normalizedLanguage);
-            } catch (error) {
-                // Language switching still works for the current page.
-            }
-        }
-
         document.dispatchEvent(new CustomEvent('site-language-change', {
             detail: { language: normalizedLanguage }
         }));
@@ -68,7 +60,8 @@
         });
     });
 
-    applyLanguage(currentLanguage(), false);
+    // Start each page in English; manual switching applies to this page only.
+    applyLanguage('en');
     window.siteLanguage = {
         apply: applyLanguage,
         current: currentLanguage,

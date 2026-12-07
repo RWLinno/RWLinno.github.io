@@ -13,9 +13,6 @@
     <script>
         let preferredTheme;
         try {
-            if (localStorage.getItem('rwlinno-language') === 'zh') {
-                document.documentElement.lang = 'zh-CN';
-            }
             preferredTheme = localStorage.getItem('rwlinno-theme');
         } catch (error) {
             // Preferences still work for this page when storage is unavailable.

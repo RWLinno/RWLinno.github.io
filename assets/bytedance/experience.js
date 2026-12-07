@@ -8,7 +8,7 @@
   const t = (value) => value[lang === 'en' ? 'en' : 'zh'];
   const saved = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Storage may be disabled. */ } };
-  let lang = saved('rwlinno-language') === 'zh' ? 'zh-CN' : 'en';
+  let lang = 'en';
   const preferredTheme = saved('rwlinno-theme');
   let theme = preferredTheme === 'light' || preferredTheme === 'dark'
     ? preferredTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -1269,7 +1269,6 @@
 
   $('#language').addEventListener('click', () => {
     lang = lang === 'en' ? 'zh-CN' : 'en';
-    save('rwlinno-language', lang === 'en' ? 'en' : 'zh');
     applyLanguage();
   });
   $('#theme').addEventListener('click', () => {

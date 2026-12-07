@@ -5,10 +5,11 @@ Personal academic website for **Weilin RUAN (阮炜霖)**, built with Jekyll and
 - Website: [rwlinno.github.io](https://rwlinno.github.io)
 - Main content: profile, news, research, publications, academic service, awards, experiences, hobbies, and CVs
 - Default language: English
-- Bilingual interface: English / 中文, with the choice saved in the browser
+- Bilingual interface: English / 中文; pages open in English, with manual switching for the current page
 
 ## 本次更新
 
+- [x] 2026-12-07：新增 AAAI 2027 简短录用动态与 ClueMem 条目；论文暂未公开，不上传 PDF、不展示私有投稿链接，不改动现有置顶。主站、ByteDance 经历页和 Travel 默认打开为英文（Travel 保留显式 `?lang=zh` 链接），不再恢复旧的中文语言偏好；明暗主题记忆不受影响。
 - [x] 2026-11-24：新增 11 月“两篇论文被 KDD 2027 录用”的简短双语动态；Publications 先加入 SEDformer，录用状态及 9 位作者顺序以本人提供的录用截图为准，Paper 链接指向仍保留旧作者名单的 arXiv 版本。另一篇待提供信息后补充，不创建占位条目；现有 5 篇置顶保持不变。
 - [x] Publications 默认不置顶；仅按 Anvil → RAST → ViST → ST-LoRA → Time-VLM 的顺序展示 5 篇代表作，首页与 Research 保持一致。Anvil 按 [arXiv 预印本](https://arxiv.org/abs/2610.21882) 补齐元数据，不推断投稿或录用状态。
 - [x] 2026-10-23 fetch 后在最新 Travel 提交 `814626a` 上更新；新增 9 月 NeurIPS 2026 简短录用动态。已确认对应论文为 [MedZERO](https://arxiv.org/abs/2610.08327)，Research 补齐完整标题、7 位作者（Weilin Ruan 为第二作者）、摘要与 Paper 链接；代码仓库目前为空，暂不展示 Code 按钮。
@@ -38,10 +39,10 @@ Personal academic website for **Weilin RUAN (阮炜霖)**, built with Jekyll and
 
 | 指标 | 当前值 | 数据来源 / 说明 |
 | --- | ---: | --- |
-| Publication records | 19 | `_publications/` 中的记录数；2026-11-24 核验 |
-| 已录用 / 已发表论文记录 | 14 | 排除 4 条 Under Review 记录与 1 条 arXiv 预印本，包含 workshop 论文；另一篇新录用 KDD 论文尚未建档，不计入记录数；2026-11-24 核验 |
+| Publication records | 20 | `_publications/` 中的记录数；2026-12-07 核验 |
+| 已录用 / 已发表论文记录 | 15 | 排除 4 条 Under Review 记录与 1 条 arXiv 预印本，包含 workshop 论文；另一篇新录用 KDD 论文尚未建档，不计入记录数；2026-12-07 核验 |
 | Pinned publications | 5 | Anvil、RAST、ViST、ST-LoRA、Time-VLM；2026-10-23 核验 |
-| Latest News | 27 | `_data/news.yml` 中的动态数；2026-11-24 核验 |
+| Latest News | 28 | `_data/news.yml` 中的动态数；2026-12-07 核验 |
 | Academic service venues | 10 | Research 页统一展示为 Reviewer，不标注年份 |
 | 人工维护统计 | Canonical data source | citations、awards、followers 与核验日期统一存放在 `_data/metrics.yml` |
 | 双语核心页面 | 3 / 8 | Home、Research、Guestbook；Travel 为独立双语页面 |
