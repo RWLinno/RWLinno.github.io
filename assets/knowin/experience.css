@@ -12,10 +12,9 @@ html[lang="zh-CN"] .knowin-hero h1 { max-width: 15ch; }
 .knowin-role p { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
 .research-map { background: var(--surface); padding: 30px; border: 1px solid var(--line); border-radius: 12px; }
 .research-map h2 { font-size: 20px; max-width: 22ch; line-height: 1.5; }
-.research-path { list-style: none; padding: 0; margin: 26px 0; }
+.research-path { list-style: none; padding: 0; margin: 26px 0; display: grid; gap: 20px; }
 .research-path li { position: relative; display: flex; gap: 16px; align-items: center; min-height: 70px; font-size: 16px; font-weight: 600; }
-.research-path li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 52px; height: 35px; width: 1px; background: var(--line); }
-.path-step { display: grid; place-items: center; flex: 0 0 34px; height: 34px; background: var(--soft); color: var(--blue); border: 1px solid var(--line); border-radius: 50%; font-size: 13px; z-index: 1; }
+.path-step { display: grid; place-items: center; flex: 0 0 34px; height: 34px; background: var(--soft); color: var(--blue); border: 1px solid var(--line); border-radius: 50%; font-size: 22px; }
 .research-map > p { font-size: 14px; color: var(--muted); }
 .research-names { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--teal); font-weight: 600; font-size: 13px; }
 .chapters, .project-story, .project-heading { min-width: 0; }
@@ -73,9 +72,7 @@ html[lang="zh-CN"] .knowin-chapter .chapter-heading h2 { max-width: none; }
     .knowin-hero { grid-template-columns: 1fr; }
     .knowin-hero h1 { max-width: 22ch; }
     .research-map h2 { max-width: none; }
-    .research-path { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
     .research-path li { min-height: 60px; }
-    .research-path li::after { display: none; }
     .contents nav { scrollbar-width: thin; }
 }
 @media (max-width: 520px) {
@@ -86,9 +83,8 @@ html[lang="zh-CN"] .knowin-chapter .chapter-heading h2 { max-width: none; }
     .wordmark { font-size: 17px; }
     .knowin-hero h1 { font-size: 32px; }
     .research-map { padding: 22px; }
-    .research-path { display: block; margin: 16px 0; }
+    .research-path { margin: 16px 0; }
     .research-path li { min-height: 64px; }
-    .research-path li:not(:last-child)::after { display: block; top: 48px; height: 32px; }
     .research-project { grid-template-columns: 1fr; gap: 18px; }
     .project-heading { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
     .project-heading h3 { grid-column: 1; }

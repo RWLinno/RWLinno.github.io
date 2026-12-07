@@ -46,13 +46,11 @@ labels:
   metrics: {en: "Results and scope", zh: "结果与范围"}
   updated: {en: "Evidence snapshot", zh: "数据核验快照"}
   top: {en: "Back to top", zh: "回到顶部"}
-  workflow: {en: "From an experiment to a testable result", zh: "把实验接到可检验的结果"}
-  workflow_note: {en: "Each stage keeps its inputs, outputs and validation criteria explicit.", zh: "每一阶段保留输入、产物与明确的验证标准。"}
+  workflow: {en: "Closed-Loop Model Development", zh: "模型研发闭环（Closed-Loop）"}
+  workflow_note: {en: "Evaluation guides the next data and training iteration; verified knowledge feeds back into domain data production.", zh: "评测反馈驱动下一轮数据与训练迭代，经验证的知识回流至领域数据生产。"}
   workflow_steps:
-    - {en: "Generate & validate data", zh: "生成与校验数据"}
-    - {en: "Train, distill & route", zh: "训练、蒸馏与路由"}
-    - {en: "Evaluate & diagnose", zh: "评测与诊断"}
-    - {en: "Execute policies in simulation", zh: "仿真中的策略执行"}
+    - {en: "Data → Training → Evaluation", zh: "数据 → 训练 → 评测"}
+    - {en: "Domain knowledge data production → Self-evolving Verifier → Knowledge recirculation", zh: "领域知识数据生产 → 自进化 Verifier → 知识回流"}
 sections:
   - id: models
     nav: {en: "Foundation models", zh: "基础模型"}

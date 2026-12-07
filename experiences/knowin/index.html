@@ -62,11 +62,11 @@ sitemap: true
             </div>
             <aside class="research-map" aria-labelledby="workflow-heading">
                 <h2 id="workflow-heading">{% include experience_text.html text=experience.labels.workflow %}</h2>
-                <ol class="research-path">
+                <ul class="research-path">
                     {% for step in experience.labels.workflow_steps %}
-                    <li><span class="path-step" aria-hidden="true">{{ forloop.index }}</span><span>{% include experience_text.html text=step %}</span></li>
+                    <li><span class="path-step" aria-hidden="true">↻</span><span>{% include experience_text.html text=step %}</span></li>
                     {% endfor %}
-                </ol>
+                </ul>
                 <p>{% include experience_text.html text=experience.labels.workflow_note %}</p>
                 <div class="research-names">Anvil <span>KnowinRouter</span> KnowinMem</div>
             </aside>
